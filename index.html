@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-," />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema di Monitoraggio Fotovoltaico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              gray: {
+                850: '#182030',
+                950: '#0b0f1a',
+              },
+            },
+            animation: {
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'solar-flash': 'solar-flash 2s ease-in-out infinite',
+              'mppt-bulk-flash': 'mppt-bulk-flash 2s ease-in-out infinite',
+            },
+            keyframes: {
+                'solar-flash': {
+                    '0%, 100%': { 
+                        filter: 'drop-shadow(0 0 4px rgb(250 204 21 / 0.5))'
+                    },
+                    '50%': { 
+                        filter: 'drop-shadow(0 0 12px rgb(250 204 21 / 0.9))'
+                    },
+                },
+                'mppt-bulk-flash': {
+                    '0%, 100%': { opacity: 1 },
+                    '50%': { opacity: 0.2 },
+                }
+            }
+          },
+        },
+      };
+    </script>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.min.js"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.3.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-gray-950 text-gray-200">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
